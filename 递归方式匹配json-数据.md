@@ -4,3 +4,23 @@ var rule = new Schedule.RecurrenceRule();
     }
 
 
+
+
+
+
+function getJsonValue(obj,name){
+        var result = null;
+        var value  = null;
+        for(var key in obj){        
+            value = obj[key];
+            if(key == name){
+            return value;
+        } else {
+            if( typeof value == "object" ){
+            result = getJsonValue(value,name);
+            }
+        }
+    }
+    return result;
+}
+
